@@ -80,6 +80,13 @@ pub fn monitors(d: &mut DrawList, rect: Rect, color: Color, w: f64) {
     d.line(at(rect, -0.45, 0.8), at(rect, 0.45, 0.8), w, color);
 }
 
+/// A clock face and its two hands.
+pub fn datetime(d: &mut DrawList, rect: Rect, color: Color, w: f64) {
+    let c = rect.center();
+    d.ring(c, half(rect) * 0.82, w, color);
+    d.polyline(&[at(rect, 0.0, -0.5), c, at(rect, 0.36, 0.2)], w, color, false);
+}
+
 /// A bell.
 pub fn notifications(d: &mut DrawList, rect: Rect, color: Color, w: f64) {
     let s = half(rect);

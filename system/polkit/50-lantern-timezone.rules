@@ -1,0 +1,17 @@
+// Lantern DE: let the person sitting at the machine change the system's
+// time zone without a password, the way System Settings' Date & Time page
+// does it (systemd-timedated's SetTimezone). Stock systemd asks for an
+// admin password even at the seat, and Lantern has no polkit password
+// prompt to show one in yet.
+//
+// Only for a wheel member at a local, active session: someone who could
+// sudo anyway, sitting at the screen. Setting the clock itself still asks.
+//
+// Install once (polkit picks it up on its own):
+//   sudo install -Dm644 system/polkit/50-lantern-timezone.rules /etc/polkit-1/rules.d/50-lantern-timezone.rules
+polkit.addRule(function (action, subject) {
+    if (action.id == "org.freedesktop.timedate1.set-timezone" &&
+        subject.local && subject.active && subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

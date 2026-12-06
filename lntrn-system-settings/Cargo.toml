@@ -21,3 +21,4 @@ lntrn-svg = { path = "../../lantern-ui-2/crates/lntrn-svg" }
 lntrn-image = { path = "../../lantern-ui-2/crates/lntrn-image" }
 lntrn-icons = { path = "../lntrn-icons" }
 lntrn-kit = { path = "../lntrn-kit" }
+lntrn-dbus = { path = "../lntrn-dbus" }

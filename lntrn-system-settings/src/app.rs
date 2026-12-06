@@ -15,6 +15,7 @@ use crate::kit::desktop::{self, Style};
 use crate::look::{self, Palette};
 use crate::nav::Page;
 use crate::pages;
+use crate::pages::datetime::DateTimeState;
 use crate::pages::monitors::{MonitorsState, badge};
 use crate::pages::mouse::MouseState;
 use crate::pages::radial::RadialState;
@@ -44,6 +45,7 @@ pub struct App {
     pub mouse: MouseState,
     pub monitors: MonitorsState,
     pub radial: RadialState,
+    pub datetime: DateTimeState,
     /// Font families found on disk, read when Appearance first shows.
     pub fonts: Vec<String>,
     keys: KeyConfig,
@@ -57,7 +59,7 @@ impl App {
         let mut keys = KeyConfig::default();
         keys.bind(CTX_WINDOW, KeyItem::new(Trigger::key(Key::Char('q'), Modifiers::CTRL), actions::QUIT));
         keys.bind(CTX_WINDOW, KeyItem::new(Trigger::key(Key::F(3), Modifiers::NONE), actions::PALETTE));
-        Self { config, page: Page::Wallpaper, wallpaper: WallpaperState::default(), mouse: MouseState::default(), monitors: MonitorsState::default(), radial: RadialState::default(), fonts: Vec::new(), keys, dirty: false, dirty_since: 0.0, last_disk_check: 0.0 }
+        Self { config, page: Page::Wallpaper, wallpaper: WallpaperState::default(), mouse: MouseState::default(), monitors: MonitorsState::default(), radial: RadialState::default(), datetime: DateTimeState::default(), fonts: Vec::new(), keys, dirty: false, dirty_since: 0.0, last_disk_check: 0.0 }
     }
 
     /// Something changed: write it once the user pauses.
@@ -231,7 +233,8 @@ impl Host for App {
 impl AppHost for App {
     fn waker(&mut self, waker: Waker) {
         self.wallpaper.set_waker(waker.clone());
-        self.monitors.set_waker(waker);
+        self.monitors.set_waker(waker.clone());
+        self.datetime.set_waker(waker);
     }
 
     fn after_rebuild(&mut self, gpu: &Gpu, images: &mut Images, shell: &mut Shell<Self>) -> bool {

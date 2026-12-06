@@ -2972,6 +2972,7 @@ dependencies = [
  "lntrn-app",
  "lntrn-core",
  "lntrn-data",
+ "lntrn-dbus",
  "lntrn-icons",
  "lntrn-image",
  "lntrn-kit",

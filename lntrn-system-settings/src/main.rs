@@ -16,6 +16,8 @@
 //! - `outputs/` — the compositor's monitors, asked and told over
 //!   wlr-output-management on a connection of our own.
 //! - `machine.rs`, `fonts.rs` — what the hardware has, what fonts exist.
+//! - `tz/`, `timedate.rs` — time zones read from the tz database by our
+//!   own TZif reader, and the system's zone set through systemd-timedated.
 
 mod app;
 mod config;
@@ -29,6 +31,8 @@ mod sidebar;
 #[cfg(test)]
 mod smoke;
 mod thumbs;
+mod timedate;
+mod tz;
 
 use lntrn_app::{AppConfig, run};
 use lntrn_kit as kit;

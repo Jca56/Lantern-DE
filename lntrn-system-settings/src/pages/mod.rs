@@ -5,6 +5,7 @@ pub mod animations;
 pub mod appearance;
 pub mod control_center;
 pub mod cursor_svg;
+pub mod datetime;
 pub mod effects;
 pub mod monitors;
 pub mod mouse;
@@ -40,6 +41,11 @@ pub fn draw(app: &mut App, ui: &mut Ui, cx: &mut AreaCx<()>) -> bool {
                 false
             }
             Page::Monitors => monitors::draw(&mut app.config, &mut app.monitors, ui, cx),
+            // The zone is the system's own: the page sets it, not `lantern.toml`.
+            Page::DateTime => {
+                datetime::draw(&app.config, &mut app.datetime, ui);
+                false
+            }
             Page::Notifications => notifications::draw(&mut app.config, ui),
             Page::Power => power::draw(&mut app.config, ui),
             Page::ControlCenter => control_center::draw(&mut app.config, ui),
